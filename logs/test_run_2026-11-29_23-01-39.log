@@ -1,0 +1,9 @@
+2026-11-29 23:01:39 | WARNING  | conftest | conftest.py:32 | Skipped locked file: C:\Users\apurb\PycharmProjects\playwright-automation-suite\logs\test_run_2026-11-29_23-01-39.log
+2026-11-29 23:01:39 | INFO     | conftest | conftest.py:59 | Cleaned reports, screenshots, videos and logs folders.
+2026-11-29 23:01:45 | INFO     | LoginPage | login_page.py:19 | open url
+2026-11-29 23:01:47 | ERROR    | utils.helper | helper.py:39 | Failed to take screenshot 'open_url'
+Traceback (most recent call last):
+  File "C:\Users\apurb\PycharmProjects\playwright-automation-suite\utils\helper.py", line 24, in take_screenshot
+    folder = Path(BaseConfig.SCREEN_SHOT_DIR)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'BaseConfig' has no attribute 'SCREEN_SHOT_DIR'. Did you mean: 'SCREENSHOT_DIR'?

@@ -8,7 +8,7 @@ class BaseConfig:
     BASE_DIR = Path(__file__).resolve().parent.parent
     SCREENSHOT_DIR = BASE_DIR /"reports"/"screenshots"
     LOGS_DIR = BASE_DIR /"logs"
-    ENVIRONMENT_DIR = BASE_DIR /"config"/"environment"
+    ENVIRONMENT_DIR = BASE_DIR /"config"/"envirnment"
     REPORTS_DIR = BASE_DIR /"reports"/"all_reports"
     RECORD_VIDEOS_DIR = BASE_DIR /"reports"/"videos"
 
