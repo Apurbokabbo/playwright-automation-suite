@@ -2,28 +2,30 @@ from locators.common_locators import CommonLocators
 
 
 class LoginPageLocators(CommonLocators):
+    # ---------- Text ----------
+    EMAIL_PLACEHOLDER = "Email Address"
+    PASSWORD_PLACEHOLDER = "Password"
+    LOGIN_TITLE_TEXT = "Login to your account"
+    LOGIN_ERROR_TEXT = "Your email or password is incorrect!"
 
-    EMAIL_FIELD_PLACEHOLDER_TEXT = "Email Address"
-    PASSWORD_FIELD_PLACEHOLDER_TEXT = "Password"
-    LOGIN_MODAL_TITTLE_TEXT = "Login to your account"
+    # ---------- Selectors ----------
+    LOGIN_TITLE = "//section[@id='form']//h2[normalize-space(.)='Login to your account']"
+    EMAIL_INPUT = "[data-qa='login-email']"
+    PASSWORD_INPUT = "[data-qa='login-password']"
+    LOGIN_BUTTON = "[data-qa='login-button']"
 
-
-    LOGIN_MODAL_TITTLE_TEXT_LOCATOR="//section[@id='form']//h2[normalize-space(.)='Login to your account']"
-    EMAIL_FIELD_INPUT_FIELD ="[data-qa='login-email']"
-    PASSWORD_FIELD_INPUT_FIELD ="[data-qa='login-password']"
-    LOGIN_BUTTON ="[data-qa='login-button']"
-
-
-
-
-class SignUpPageLocators:
-
-    NAME_FIELD_PLACEHOLDER_TEXT = "Name"
-    SIGNUP_MODAL_TITTLE_TEXT="New User Signup!"
+    # ---------- Result checks (verify these in DevTools) ----------
+    LOGIN_ERROR_MESSAGE = "form[action='/login'] p"
+    LOGGED_IN_AS = "//a[contains(normalize-space(.), 'Logged in as')]"
 
 
-    SIGNUP_MODAL_TITTLE_TEXT_LOCATOR="//section[@id='form']//h2[normalize-space(.)='New User Signup!']"
-    EMAIL_FIELD_INPUT_FIELD = "[data-qa='signup-email']"
-    NAME_FIELD_INPUT_FIELD = "[data-qa='signup-name']"
-    SIGNUP_BUTTON="[data-qa='signup-button']"
+class SignUpPageLocators(CommonLocators):
+    # ---------- Text ----------
+    NAME_PLACEHOLDER = "Name"
+    SIGNUP_TITLE_TEXT = "New User Signup!"
 
+    # ---------- Selectors ----------
+    SIGNUP_TITLE = "//section[@id='form']//h2[normalize-space(.)='New User Signup!']"
+    NAME_INPUT = "[data-qa='signup-name']"
+    EMAIL_INPUT = "[data-qa='signup-email']"
+    SIGNUP_BUTTON = "[data-qa='signup-button']"

@@ -83,9 +83,12 @@ def browser(playwright_instance, pytestconfig):
     headless = pytestconfig.getoption("--headless").lower() == "true"
     slow_mo = pytestconfig.getoption("--slow-mo")
 
+    launch_args = ["--start-maximized"] if browser_name == "chromium" else []
+
     browser = getattr(playwright_instance, browser_name).launch(
         headless=headless,
         slow_mo=slow_mo,
+        args=launch_args,
     )
     yield browser
     browser.close()
