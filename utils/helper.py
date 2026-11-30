@@ -21,7 +21,7 @@ def take_screenshot(page: Page, name: str, full_page: bool = True) -> Optional[P
     """Save a screenshot and return its path, or None if it failed."""
     try:
         timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-        folder = Path(BaseConfig.SCREEN_SHOT_DIR)
+        folder = Path(BaseConfig.SCREENSHOT_DIR)
         folder.mkdir(parents=True, exist_ok=True)
         file_path = folder / f"{_safe_name(name)}_{timestamp}.png"
 

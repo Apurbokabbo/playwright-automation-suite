@@ -1,0 +1,9 @@
+2026-11-30 22:53:31 | WARNING  | conftest | conftest.py:32 | Skipped locked file: C:\Users\apurb\PycharmProjects\playwright-automation-suite\logs\test_run_2026-11-30_22-53-31.log
+2026-11-30 22:53:31 | INFO     | conftest | conftest.py:59 | Cleaned reports, screenshots, videos and logs folders.
+2026-11-30 22:53:33 | INFO     | LoginPage | login_page.py:19 | open url
+2026-11-30 22:53:42 | INFO     | utils.helper | helper.py:35 | Screenshot saved: C:\Users\apurb\PycharmProjects\playwright-automation-suite\reports\screenshots\open_url_2026-11-30_22-53-36.png
+2026-11-30 22:53:42 | INFO     | LoginPage | login_page.py:28 | login page
+2026-11-30 22:53:42 | ERROR    | LoginPage | login_page.py:37 | module 'locators.login_page_locators' has no attribute 'TOP_NAV_LOGIN_BUTTON'
+2026-11-30 22:53:47 | WARNING  | utils.helper | helper.py:32 | Page did not reach networkidle, taking screenshot anyway
+2026-11-30 22:53:47 | INFO     | utils.helper | helper.py:35 | Screenshot saved: C:\Users\apurb\PycharmProjects\playwright-automation-suite\reports\screenshots\login_fail_2026-11-30_22-53-42.png
+2026-11-30 22:53:47 | INFO     | utils.helper | helper.py:35 | Screenshot saved: C:\Users\apurb\PycharmProjects\playwright-automation-suite\reports\screenshots\test_login_with_valid_date_chromium_2026-11-30_22-53-47.png

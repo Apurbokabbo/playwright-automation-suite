@@ -48,7 +48,7 @@ def _find_dotenv(filename: str = ".env") -> Optional[Path]:
 
 
 class ConfigReader:
-    SUPPORTED_ENVS = {"SIT", "UAT"}
+    SUPPORTED_ENVS = {"SIT", "UAT","PROD"}
     DEFAULT_ENV = "UAT"
     SECRET_HINTS = ("PASSWORD", "PASSWD", "SECRET", "TOKEN", "API_KEY", "KEY")
 

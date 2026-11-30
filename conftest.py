@@ -98,9 +98,9 @@ def page(browser, request, pytestconfig):
     videos_dir.mkdir(parents=True, exist_ok=True)
 
     context = browser.new_context(
-        viewport={"width": 1920, "height": 1080},
+        no_viewport=True,
         record_video_dir=str(videos_dir),
-        record_video_size={"width": 1920, "height": 1080},
+        record_video_size={"width": 1280, "height": 720},
     )
     page = context.new_page()
 
