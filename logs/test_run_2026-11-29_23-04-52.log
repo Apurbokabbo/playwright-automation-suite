@@ -1,0 +1,38 @@
+2026-11-29 23:04:52 | WARNING  | conftest | conftest.py:32 | Skipped locked file: C:\Users\apurb\PycharmProjects\playwright-automation-suite\logs\test_run_2026-11-29_23-04-52.log
+2026-11-29 23:04:52 | INFO     | conftest | conftest.py:59 | Cleaned reports, screenshots, videos and logs folders.
+2026-11-29 23:04:54 | INFO     | LoginPage | login_page.py:19 | open url
+2026-11-29 23:04:57 | ERROR    | utils.helper | helper.py:39 | Failed to take screenshot 'open_url'
+Traceback (most recent call last):
+  File "C:\Users\apurb\PycharmProjects\playwright-automation-suite\utils\helper.py", line 24, in take_screenshot
+    folder = Path(BaseConfig.SCREEN_SHOT_DIR)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'BaseConfig' has no attribute 'SCREEN_SHOT_DIR'. Did you mean: 'SCREENSHOT_DIR'?
+2026-11-29 23:04:59 | INFO     | LoginPage | login_page.py:19 | open url
+2026-11-29 23:05:00 | ERROR    | utils.helper | helper.py:39 | Failed to take screenshot 'open_url'
+Traceback (most recent call last):
+  File "C:\Users\apurb\PycharmProjects\playwright-automation-suite\utils\helper.py", line 24, in take_screenshot
+    folder = Path(BaseConfig.SCREEN_SHOT_DIR)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'BaseConfig' has no attribute 'SCREEN_SHOT_DIR'. Did you mean: 'SCREENSHOT_DIR'?
+2026-11-29 23:05:00 | INFO     | LoginPage | login_page.py:28 | login page
+2026-11-29 23:05:00 | ERROR    | LoginPage | login_page.py:37 | module 'locators.login_page_locators' has no attribute 'TOP_NAV_LOGIN_BUTTON'
+2026-11-29 23:05:00 | ERROR    | utils.helper | helper.py:39 | Failed to take screenshot 'login fail'
+Traceback (most recent call last):
+  File "C:\Users\apurb\PycharmProjects\playwright-automation-suite\pages\login_page.py", line 29, in login
+    self.click(login_page_locators.TOP_NAV_LOGIN_BUTTON)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'locators.login_page_locators' has no attribute 'TOP_NAV_LOGIN_BUTTON'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\apurb\PycharmProjects\playwright-automation-suite\utils\helper.py", line 24, in take_screenshot
+    folder = Path(BaseConfig.SCREEN_SHOT_DIR)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'BaseConfig' has no attribute 'SCREEN_SHOT_DIR'. Did you mean: 'SCREENSHOT_DIR'?
+2026-11-29 23:05:01 | ERROR    | utils.helper | helper.py:39 | Failed to take screenshot 'test_login_with_valid_date[chromium]'
+Traceback (most recent call last):
+  File "C:\Users\apurb\PycharmProjects\playwright-automation-suite\utils\helper.py", line 24, in take_screenshot
+    folder = Path(BaseConfig.SCREEN_SHOT_DIR)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'BaseConfig' has no attribute 'SCREEN_SHOT_DIR'. Did you mean: 'SCREENSHOT_DIR'?

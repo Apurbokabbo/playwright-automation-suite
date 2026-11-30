@@ -26,6 +26,7 @@ class LoginPage(BasePage):
     def login (self):
         try:
             self.logger.info("login page")
+            self.click(login_page_locators.TOP_NAV_LOGIN_BUTTON)
             self.enter_text(login_page_locators.EMAIL_FIELD_INPUT_FIELD,self.LOGIN_EMAIL)
             self.enter_text(login_page_locators.PASSWORD_FIELD_INPUT_FIELD, self.LOGIN_PASSWORD)
             self.click(login_page_locators.LOGIN_BUTTON)
