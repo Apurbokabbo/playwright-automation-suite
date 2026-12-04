@@ -1,6 +1,7 @@
 from locators.common_locators import CommonLocators
 
 
+
 class LoginPageLocators(CommonLocators):
     # ---------- Text ----------
     EMAIL_PLACEHOLDER = "Email Address"

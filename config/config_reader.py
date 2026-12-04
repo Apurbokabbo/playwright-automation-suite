@@ -67,7 +67,7 @@ class ConfigReader:
             path = _find_dotenv()
             try:
                 cls._dotenv = dict(dotenv_values(path, encoding="utf-8")) if path else {}
-            except Exception as exc:  # malformed file -> continue without it, but say so
+            except Exception as exc:  # malformed file: continue without it, but say so
                 warnings.warn(f"Could not read {path}: {exc}", RuntimeWarning)
                 cls._dotenv = {}
         return cls._dotenv
@@ -102,7 +102,7 @@ class ConfigReader:
     # ------------------------------------------------------------------ #
     @classmethod
     def env(cls) -> str:
-        """Active environment (default UAT), upper-case. Validates against SUPPORTED_ENVS."""
+        """Active environment (default UAT), upper-case. Validated against SUPPORTED_ENVS."""
         value = (cls.get("ENV", cls.DEFAULT_ENV) or cls.DEFAULT_ENV).upper()
         if value not in cls.SUPPORTED_ENVS:
             raise ConfigError(
@@ -138,7 +138,13 @@ class ConfigReader:
     # Typed helpers (all environment-aware)
     # ------------------------------------------------------------------ #
     @classmethod
-    def _typed(cls, key: str, default: Any, parser: Callable[[str], Any], type_name: str):
+    def _typed(
+        cls,
+        key: str,
+        default: Any,
+        parser: Callable[[str], Any],
+        type_name: str,
+    ):
         raw = cls.get_env_value(key, _MISSING if default is _MISSING else None)
 
         if raw is None:  # not configured, caller gave a default
@@ -149,7 +155,9 @@ class ConfigReader:
         try:
             return parser(raw)
         except ValueError as exc:
-            raise ConfigError(f"Config key '{key}' must be {type_name}, got '{raw}'") from exc
+            raise ConfigError(
+                f"Config key '{key}' must be {type_name}, got '{raw}'"
+            ) from exc
 
     @classmethod
     def get_int(cls, key: str, default: Any = _MISSING) -> Optional[int]:
@@ -157,4 +165,41 @@ class ConfigReader:
 
     @classmethod
     def get_float(cls, key: str, default: Any = _MISSING) -> Optional[float]:
-        return cls._typed(key, default,
+        return cls._typed(key, default, float, "a number")
+
+    @classmethod
+    def get_bool(cls, key: str, default: Any = _MISSING) -> Optional[bool]:
+        def parse(raw: str) -> bool:
+            low = raw.lower()
+            if low in _TRUE:
+                return True
+            if low in _FALSE:
+                return False
+            raise ValueError(raw)
+
+        return cls._typed(key, default, parse, "a boolean (true/false)")
+
+    @classmethod
+    def get_list(
+        cls,
+        key: str,
+        default: Any = _MISSING,
+        sep: str = ",",
+    ) -> Optional[List[str]]:
+        def parse(raw: str) -> List[str]:
+            return [part.strip() for part in raw.split(sep) if part.strip()]
+
+        return cls._typed(key, default, parse, "a list")
+
+    # ------------------------------------------------------------------ #
+    # Safe logging
+    # ------------------------------------------------------------------ #
+    @classmethod
+    def masked(cls, key: str) -> str:
+        """Value for logs/reports; secrets are replaced with ****."""
+        value = cls.get_env_value(key, None)
+        if value is None:
+            return "<not set>"
+        if any(hint in key.upper() for hint in cls.SECRET_HINTS):
+            return "****"
+        return value

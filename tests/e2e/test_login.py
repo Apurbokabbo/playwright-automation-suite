@@ -12,7 +12,7 @@ class TestLogin:
 
     @allure.step("Open Login Page")
     @allure.title("Login Page")
-    @allure.description("Login Page")
+    @allure.description("Login Page Appear")
     @pytest.mark.order(1)
     @pytest.mark.dependency(name="test_login_url")
     def test_login_url(self):
