@@ -1,5 +1,5 @@
 """
-utilities/config_reader.py
+config/config_reader.py
 
 Layered configuration reader for Playwright + pytest projects.
 
@@ -9,11 +9,12 @@ Lookup priority (highest to lowest):
     3. .env file
     4. Default
 
-Environment-aware lookups (SIT / UAT) try "<ENV>_<KEY>" first, then "<KEY>".
+Environment-aware lookups (SIT / UAT / PROD) try "<ENV>_<KEY>" first, then "<KEY>".
 """
 from __future__ import annotations
 
 import os
+import warnings
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
@@ -32,14 +33,16 @@ class ConfigError(RuntimeError):
 def _find_dotenv(filename: str = ".env") -> Optional[Path]:
     """
     Locate the .env file independent of where pytest was launched.
-    Order: $DOTENV_PATH -> walk up from CWD -> walk up from this file.
+    Order: $DOTENV_PATH -> walk up from this file -> walk up from CWD.
     """
     explicit = os.environ.get("DOTENV_PATH")
     if explicit:
         path = Path(explicit)
-        return path if path.is_file() else None
+        if not path.is_file():
+            raise ConfigError(f"DOTENV_PATH points to a missing file: {path}")
+        return path
 
-    for start in (Path.cwd(), Path(__file__).resolve().parent):
+    for start in (Path(__file__).resolve().parent, Path.cwd()):
         for folder in (start, *start.parents):
             candidate = folder / filename
             if candidate.is_file():
@@ -48,7 +51,7 @@ def _find_dotenv(filename: str = ".env") -> Optional[Path]:
 
 
 class ConfigReader:
-    SUPPORTED_ENVS = {"SIT", "UAT","PROD"}
+    SUPPORTED_ENVS = {"SIT", "UAT", "PROD"}
     DEFAULT_ENV = "UAT"
     SECRET_HINTS = ("PASSWORD", "PASSWD", "SECRET", "TOKEN", "API_KEY", "KEY")
 
@@ -63,8 +66,9 @@ class ConfigReader:
         if cls._dotenv is None:
             path = _find_dotenv()
             try:
-                cls._dotenv = dict(dotenv_values(path)) if path else {}
-            except Exception:  # malformed file -> behave like ignoreIfMalformed()
+                cls._dotenv = dict(dotenv_values(path, encoding="utf-8")) if path else {}
+            except Exception as exc:  # malformed file -> continue without it, but say so
+                warnings.warn(f"Could not read {path}: {exc}", RuntimeWarning)
                 cls._dotenv = {}
         return cls._dotenv
 
@@ -98,7 +102,7 @@ class ConfigReader:
     # ------------------------------------------------------------------ #
     @classmethod
     def env(cls) -> str:
-        """Active environment (default UAT). Validates against SUPPORTED_ENVS."""
+        """Active environment (default UAT), upper-case. Validates against SUPPORTED_ENVS."""
         value = (cls.get("ENV", cls.DEFAULT_ENV) or cls.DEFAULT_ENV).upper()
         if value not in cls.SUPPORTED_ENVS:
             raise ConfigError(
@@ -135,9 +139,13 @@ class ConfigReader:
     # ------------------------------------------------------------------ #
     @classmethod
     def _typed(cls, key: str, default: Any, parser: Callable[[str], Any], type_name: str):
-        raw = cls.get_env_value(key, default if default is _MISSING else None)
-        if raw is None:
-            return default
+        raw = cls.get_env_value(key, _MISSING if default is _MISSING else None)
+
+        if raw is None:  # not configured, caller gave a default
+            if not isinstance(default, str):
+                return default  # None, True, 5, ... are returned as they are
+            raw = default  # string defaults are parsed too, so typos fail loudly
+
         try:
             return parser(raw)
         except ValueError as exc:
@@ -149,35 +157,4 @@ class ConfigReader:
 
     @classmethod
     def get_float(cls, key: str, default: Any = _MISSING) -> Optional[float]:
-        return cls._typed(key, default, float, "a number")
-
-    @classmethod
-    def get_bool(cls, key: str, default: Any = _MISSING) -> Optional[bool]:
-        def parse(raw: str) -> bool:
-            low = raw.lower()
-            if low in _TRUE:
-                return True
-            if low in _FALSE:
-                return False
-            raise ValueError(raw)
-
-        return cls._typed(key, default, parse, "a boolean (true/false)")
-
-    @classmethod
-    def get_list(cls, key: str, default: Any = _MISSING, sep: str = ",") -> Optional[List[str]]:
-        return cls._typed(
-            key, default, lambda raw: [p.strip() for p in raw.split(sep) if p.strip()], "a list"
-        )
-
-    # ------------------------------------------------------------------ #
-    # Safe logging
-    # ------------------------------------------------------------------ #
-    @classmethod
-    def masked(cls, key: str) -> str:
-        """Value for logs/reports; secrets are replaced with ****."""
-        value = cls.get_env_value(key, None)
-        if value is None:
-            return "<not set>"
-        if any(hint in key.upper() for hint in cls.SECRET_HINTS):
-            return "****"
-        return value
+        return cls._typed(key, default,
