@@ -1,6 +1,4 @@
-
 import allure
-
 from config.config_reader import ConfigReader
 from config.setting import BASE_URL
 from locators.login_page_locators import LoginPageLocators as L
@@ -35,7 +33,7 @@ class LoginPage(BasePage):
         self.logger.info("Opening %s", BASE_URL)
         self.page.goto(BASE_URL, wait_until="domcontentloaded")
         self.click(L.TOP_NAV_LOGIN_BUTTON)
-        self._attach_screenshot("open_url", "Open URL")
+        self.logger.info("Login page loaded properly")
 
     @allure.step("Login Page Text Assertion")
     def login_page_text_assertion(self) -> None:

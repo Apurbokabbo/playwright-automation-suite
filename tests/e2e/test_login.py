@@ -22,9 +22,9 @@ class TestLogin:
 
 
 
-    @allure.step("Login ")
-    @allure.title("Login ")
-    @allure.description("Login ")
+    @allure.step("Login With Valid Credentials ")
+    @allure.title("Login With Valid Credentials ")
+    @allure.description("Login With Valid Credentials And Assertion ")
     @pytest.mark.order(2)
   #  @pytest.mark.dependency(depends = ["test_login_url"], name="test_login_with_valid_date")
     def test_login_with_valid_date(self):
