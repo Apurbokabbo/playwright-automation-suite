@@ -1,5 +1,6 @@
 import time
 from typing import Any, Callable, Optional
+import re
 
 from playwright.sync_api import Page, expect
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
@@ -188,11 +189,10 @@ class BasePage:
         self.logger.info(f"Current URL: '{url}'")
         return url
 
-    def assert_url(self, expected_url: str):
-        actual_url = self.page.url
-        assert actual_url == expected_url, (
-            f"URL mismatch! Expected: {expected_url}, Actual: {actual_url}"
-        )
+    def assert_url(self, expected_url: str, exact: bool = False) -> None:
+        self.logger.info(f"Asserting URL {'==' if exact else 'contains'} '{expected_url}'")
+        pattern = expected_url if exact else re.compile(re.escape(expected_url))
+        expect(self.page).to_have_url(pattern, timeout=self.default_timeout)
 
     def assert_placeholder(self, selector: str, expected: str) -> None:
         self.logger.info(f"Asserting placeholder of {selector} == '{expected}'")

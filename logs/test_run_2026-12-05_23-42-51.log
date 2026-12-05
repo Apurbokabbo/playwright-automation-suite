@@ -1,0 +1,19 @@
+2026-12-05 23:42:51 | WARNING  | conftest | conftest.py:39 | Skipped locked file: C:\Users\apurb\PycharmProjects\playwright-automation-suite\logs\test_run_2026-12-05_23-42-51.log
+2026-12-05 23:42:51 | INFO     | conftest | conftest.py:74 | Cleaned reports, screenshots, videos and logs folders.
+2026-12-05 23:42:55 | INFO     | conftest | conftest.py:108 | Launched chromium (headless=False)
+2026-12-05 23:42:57 | INFO     | LoginPage | login_page.py:33 | Opening https://automationexercise.com
+2026-12-05 23:43:00 | INFO     | LoginPage | base_page.py:61 | Clicking //header[@id='header']//a[normalize-space(.)='Signup / Login']
+2026-12-05 23:43:01 | INFO     | LoginPage | login_page.py:36 | Login page loaded properly
+2026-12-05 23:43:01 | INFO     | LoginPage | login_page.py:40 | Login page text assertion
+2026-12-05 23:43:01 | INFO     | LoginPage | base_page.py:193 | Asserting URL contains 'https://automationexercise.com/login'
+2026-12-05 23:43:01 | INFO     | LoginPage | base_page.py:161 | Asserting //section[@id='form']//h2[normalize-space(.)='Login to your account'] is visible
+2026-12-05 23:43:01 | INFO     | LoginPage | base_page.py:157 | Asserting text of //section[@id='form']//h2[normalize-space(.)='Login to your account'] == 'Login to your account'
+2026-12-05 23:43:01 | INFO     | LoginPage | base_page.py:198 | Asserting placeholder of [data-qa='login-email'] == 'Email Address'
+2026-12-05 23:43:01 | INFO     | LoginPage | base_page.py:198 | Asserting placeholder of [data-qa='login-password'] == 'Password'
+2026-12-05 23:43:01 | INFO     | LoginPage | base_page.py:161 | Asserting [data-qa='login-button'] is visible
+2026-12-05 23:43:01 | INFO     | LoginPage | base_page.py:161 | Asserting //section[@id='form']//h2[normalize-space(.)='New User Signup!'] is visible
+2026-12-05 23:43:02 | INFO     | LoginPage | base_page.py:157 | Asserting text of //section[@id='form']//h2[normalize-space(.)='New User Signup!'] == 'New User Signup!'
+2026-12-05 23:43:02 | INFO     | LoginPage | base_page.py:198 | Asserting placeholder of [data-qa='signup-name'] == 'Name'
+2026-12-05 23:43:02 | INFO     | LoginPage | base_page.py:198 | Asserting placeholder of [data-qa='signup-email'] == 'Email Address'
+2026-12-05 23:43:02 | INFO     | LoginPage | base_page.py:161 | Asserting [data-qa='signup-button'] is visible
+2026-12-05 23:43:02 | INFO     | LoginPage | login_page.py:59 | Login page loaded properly
