@@ -17,7 +17,7 @@ class TestLogin:
     @pytest.mark.dependency(name="test_login_url")
     def test_login_url(self):
         with allure.step("Login Page"):
-            self.login_page.open()
+            self.login_page.open_login_page()
             self.login_page.login_page_text_assertion()
 
 
@@ -29,5 +29,5 @@ class TestLogin:
   #  @pytest.mark.dependency(depends = ["test_login_url"], name="test_login_with_valid_date")
     def test_login_with_valid_date(self):
         with allure.step("Login Page"):
-            self.login_page.open()
+            self.login_page.open_login_page()
             self.login_page.login(self.login_page.LOGIN_EMAIL,self.login_page.LOGIN_PASSWORD)

@@ -28,8 +28,8 @@ class LoginPage(BasePage):
 
 
     # ---------- Actions ----------
-    @allure.step("Open URL")
-    def open(self) -> None:
+    @allure.step("Open Login Page")
+    def open_login_page(self) -> None:
         self.logger.info("Opening %s", BASE_URL)
         self.page.goto(BASE_URL, wait_until="domcontentloaded")
         self.click(L.TOP_NAV_LOGIN_BUTTON)
