@@ -10,14 +10,17 @@ class TestLogin:
         self.page = page
         self.login_page = LoginPage(self.page)
 
-    @allure.step("Open Login Page")
-    @allure.title("Login Page")
-    @allure.description("Login Page Appear")
+    @allure.step("Open Login Page Appearance")
+    @allure.title("Login Page Appearance")
+    @allure.description("Login Page Appear And Assertion")
     @pytest.mark.order(1)
     @pytest.mark.dependency(name="test_login_url")
     def test_login_url(self):
         with allure.step("Login Page"):
             self.login_page.open()
+            self.login_page.login_page_text_assertion()
+
+
 
     @allure.step("Login ")
     @allure.title("Login ")
@@ -27,4 +30,4 @@ class TestLogin:
     def test_login_with_valid_date(self):
         with allure.step("Login Page"):
             self.login_page.open()
-            self.login_page.login()
+            self.login_page.login(self.login_page.LOGIN_EMAIL,self.login_page.LOGIN_PASSWORD)

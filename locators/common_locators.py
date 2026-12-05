@@ -11,3 +11,6 @@ class CommonLocators:
     TOP_NAV_API_TESTING_BUTTON="//header[@id='header']//a[normalize-space(.)='API Testing']"
     TOP_NAV_VIDEO_TUTORIALS_BUTTON="//header[@id='header']//a[normalize-space(.)='Video Tutorials']"
     TOP_NAV_CONTACT_US_BUTTON="//header[@id='header']//a[normalize-space(.)='Contact us']"
+    TOP_NAV_LOG_OUT_BUTTON="//header[@id='header']//a[normalize-space(.)='Logout']"
+    TOP_NAV_DELETE_ACCOUNT_BUTTON="//header[@id='header']//a[normalize-space(.)='Delete Account']"
+    TOP_NAV_LOGGED_AS_LOCATOR="//header[@id='header']//a[normalize-space(.)='Logged in as ']"

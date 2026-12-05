@@ -187,3 +187,15 @@ class BasePage:
         url = self.page.url
         self.logger.info(f"Current URL: '{url}'")
         return url
+
+    def assert_url(self, expected_url: str):
+        actual_url = self.page.url
+        assert actual_url == expected_url, (
+            f"URL mismatch! Expected: {expected_url}, Actual: {actual_url}"
+        )
+
+    def assert_placeholder(self, selector: str, expected: str) -> None:
+        self.logger.info(f"Asserting placeholder of {selector} == '{expected}'")
+        expect(self._locator(selector)).to_have_attribute(
+            "placeholder", expected, timeout=self.default_timeout
+        )
