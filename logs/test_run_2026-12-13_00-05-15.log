@@ -1,0 +1,47 @@
+2026-12-13 00:05:15 | WARNING  | conftest | conftest.py:39 | Skipped locked file: C:\Users\apurb\PycharmProjects\playwright-automation-suite\logs\test_run_2026-12-13_00-05-15.log
+2026-12-13 00:05:15 | INFO     | conftest | conftest.py:74 | Cleaned reports, screenshots, videos and logs folders.
+2026-12-13 00:05:20 | INFO     | conftest | conftest.py:108 | Launched chromium (headless=False)
+2026-12-13 00:05:21 | INFO     | LoginPage | login_page.py:24 | Opening https://automationexercise.com
+2026-12-13 00:05:25 | INFO     | LoginPage | base_page.py:65 | Clicking //header[@id='header']//a[normalize-space(.)='Signup / Login']
+2026-12-13 00:05:27 | INFO     | LoginPage | base_page.py:197 | Asserting URL contains 'https://automationexercise.com/login'
+2026-12-13 00:05:27 | INFO     | LoginPage | login_page.py:32 | Login page loaded
+2026-12-13 00:05:27 | INFO     | LoginPage | login_page.py:69 | Submitting login form with email 'not-an-email'
+2026-12-13 00:05:27 | INFO     | LoginPage | base_page.py:83 | Entering 'not-an-email' in [data-qa='login-email']
+2026-12-13 00:05:27 | INFO     | LoginPage | base_page.py:83 | Entering '*********' in [data-qa='login-password']
+2026-12-13 00:05:27 | INFO     | LoginPage | base_page.py:65 | Clicking [data-qa='login-button']
+2026-12-13 00:05:27 | INFO     | LoginPage | base_page.py:197 | Asserting URL contains 'https://automationexercise.com/login'
+2026-12-13 00:05:27 | INFO     | LoginPage | base_page.py:165 | Asserting [data-qa='login-button'] is visible
+2026-12-13 00:05:27 | INFO     | LoginPage | base_page.py:169 | Asserting //header[@id='header']//a[normalize-space(.)='Logout'] is not visible
+2026-12-13 00:05:28 | INFO     | LoginPage | login_page.py:24 | Opening https://automationexercise.com
+2026-12-13 00:05:31 | INFO     | LoginPage | base_page.py:65 | Clicking //header[@id='header']//a[normalize-space(.)='Signup / Login']
+2026-12-13 00:05:33 | INFO     | LoginPage | base_page.py:197 | Asserting URL contains 'https://automationexercise.com/login'
+2026-12-13 00:05:33 | INFO     | LoginPage | login_page.py:32 | Login page loaded
+2026-12-13 00:05:33 | INFO     | LoginPage | login_page.py:69 | Submitting login form with email 'user@'
+2026-12-13 00:05:33 | INFO     | LoginPage | base_page.py:83 | Entering 'user@' in [data-qa='login-email']
+2026-12-13 00:05:33 | INFO     | LoginPage | base_page.py:83 | Entering '*********' in [data-qa='login-password']
+2026-12-13 00:05:33 | INFO     | LoginPage | base_page.py:65 | Clicking [data-qa='login-button']
+2026-12-13 00:05:34 | INFO     | LoginPage | base_page.py:197 | Asserting URL contains 'https://automationexercise.com/login'
+2026-12-13 00:05:34 | INFO     | LoginPage | base_page.py:165 | Asserting [data-qa='login-button'] is visible
+2026-12-13 00:05:34 | INFO     | LoginPage | base_page.py:169 | Asserting //header[@id='header']//a[normalize-space(.)='Logout'] is not visible
+2026-12-13 00:05:37 | INFO     | LoginPage | login_page.py:24 | Opening https://automationexercise.com
+2026-12-13 00:05:42 | INFO     | LoginPage | base_page.py:65 | Clicking //header[@id='header']//a[normalize-space(.)='Signup / Login']
+2026-12-13 00:05:42 | INFO     | LoginPage | base_page.py:197 | Asserting URL contains 'https://automationexercise.com/login'
+2026-12-13 00:05:42 | INFO     | LoginPage | login_page.py:32 | Login page loaded
+2026-12-13 00:05:42 | INFO     | LoginPage | login_page.py:69 | Submitting login form with email '@example.com'
+2026-12-13 00:05:42 | INFO     | LoginPage | base_page.py:83 | Entering '@example.com' in [data-qa='login-email']
+2026-12-13 00:05:42 | INFO     | LoginPage | base_page.py:83 | Entering '*********' in [data-qa='login-password']
+2026-12-13 00:05:42 | INFO     | LoginPage | base_page.py:65 | Clicking [data-qa='login-button']
+2026-12-13 00:05:43 | INFO     | LoginPage | base_page.py:197 | Asserting URL contains 'https://automationexercise.com/login'
+2026-12-13 00:05:43 | INFO     | LoginPage | base_page.py:165 | Asserting [data-qa='login-button'] is visible
+2026-12-13 00:05:43 | INFO     | LoginPage | base_page.py:169 | Asserting //header[@id='header']//a[normalize-space(.)='Logout'] is not visible
+2026-12-13 00:05:48 | INFO     | LoginPage | login_page.py:24 | Opening https://automationexercise.com
+2026-12-13 00:05:50 | INFO     | LoginPage | base_page.py:65 | Clicking //header[@id='header']//a[normalize-space(.)='Signup / Login']
+2026-12-13 00:05:51 | INFO     | LoginPage | base_page.py:197 | Asserting URL contains 'https://automationexercise.com/login'
+2026-12-13 00:05:51 | INFO     | LoginPage | login_page.py:32 | Login page loaded
+2026-12-13 00:05:51 | INFO     | LoginPage | login_page.py:69 | Submitting login form with email '' OR '1'='1'
+2026-12-13 00:05:51 | INFO     | LoginPage | base_page.py:83 | Entering '' OR '1'='1' in [data-qa='login-email']
+2026-12-13 00:05:51 | INFO     | LoginPage | base_page.py:83 | Entering '*********' in [data-qa='login-password']
+2026-12-13 00:05:51 | INFO     | LoginPage | base_page.py:65 | Clicking [data-qa='login-button']
+2026-12-13 00:05:52 | INFO     | LoginPage | base_page.py:197 | Asserting URL contains 'https://automationexercise.com/login'
+2026-12-13 00:05:52 | INFO     | LoginPage | base_page.py:165 | Asserting [data-qa='login-button'] is visible
+2026-12-13 00:05:52 | INFO     | LoginPage | base_page.py:169 | Asserting //header[@id='header']//a[normalize-space(.)='Logout'] is not visible

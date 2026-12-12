@@ -1,6 +1,22 @@
 from locators.common_locators import CommonLocators
 
 
+class SignUpPageLocators(CommonLocators):
+    """The "New User Signup!" box. It sits on the login page (/login)."""
+
+    # ---------- Text ----------
+    NAME_PLACEHOLDER = "Name"
+    SIGNUP_TITTLE_TEXT = "New User Signup!"
+    SIGNUP_ERROR_TEXT = "Email Address already exist!"
+
+    # ---------- Selectors ----------
+    SIGNUP_TITTLE = "//section[@id='form']//h2[normalize-space(.)='New User Signup!']"
+    NAME_INPUT = "[data-qa='signup-name']"
+    EMAIL_INPUT = "[data-qa='signup-email']"
+    SIGNUP_BUTTON = "[data-qa='signup-button']"
+    SIGNUP_ERROR_MESSAGE = "form[action='/signup'] p"      # verify
+
+
 class SignupAccountLocators(CommonLocators):
     """Account information page (/signup), account created and account deleted pages."""
 

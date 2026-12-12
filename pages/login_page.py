@@ -4,7 +4,7 @@ from playwright.sync_api import Page
 from config.config_reader import ConfigReader
 from config.urls import Urls
 from locators.login_page_locators import LoginPageLocators as L
-from locators.login_page_locators import SignUpPageLocators as S
+from locators.signup_page_locators import SignUpPageLocators as S
 from pages.base_page import BasePage
 
 

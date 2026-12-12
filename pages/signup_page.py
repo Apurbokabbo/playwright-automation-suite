@@ -2,7 +2,7 @@ import allure
 from playwright.sync_api import Page, expect
 
 from config.urls import Urls
-from locators.login_page_locators import SignUpPageLocators as S
+from locators.signup_page_locators import SignUpPageLocators as S
 from locators.signup_page_locators import SignupAccountLocators as A
 from pages.base_page import BasePage
 from utils.data_factory import SignupData

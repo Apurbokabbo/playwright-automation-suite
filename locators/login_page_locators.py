@@ -18,19 +18,3 @@ class LoginPageLocators(CommonLocators):
     LOGIN_ERROR_MESSAGE = "form[action='/login'] p"
     LOGGED_IN_AS = "//a[contains(normalize-space(.), 'Logged in as')]"
 
-
-class SignUpPageLocators(CommonLocators):
-    # ---------- Text ----------
-    NAME_PLACEHOLDER = "Name"
-    SIGNUP_TITTLE_TEXT = "New User Signup!"
-    SIGNUP_ERROR_TEXT = "Email Address already exist!"
-
-    # ---------- Selectors ----------
-    SIGNUP_TITTLE = "//section[@id='form']//h2[normalize-space(.)='New User Signup!']"
-    NAME_INPUT = "[data-qa='signup-name']"
-    EMAIL_INPUT = "[data-qa='signup-email']"
-    SIGNUP_BUTTON = "[data-qa='signup-button']"
-
-    # ---------- Result checks (verify these in DevTools) ----------
-    SIGNUP_ERROR_MESSAGE = "form[action='/signup'] p"
-    ACCOUNT_INFO_TITLE = "//h2[normalize-space(.)='Enter Account Information']"
