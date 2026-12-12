@@ -40,6 +40,16 @@ allure-docx reports/allure-results report.docx
 pip install mysql-connector-python
 
 
+
+pytest tests/e2e/test_login.py                  # all login tests
+pytest -m smoke                                 # critical set only
+pytest -m regression                            # everything
+pytest -m "regression and not smoke"            # regression without the smoke tests
+pytest -m "positive and smoke"                  # smoke, positive only
+pytest -m negative                              # all negative tests
+pytest -k "wrong-password"                      # one named case
+
+
 Jenkins Plugin List
 1. Allure Jenkins Plugin
 2. AnsiColor

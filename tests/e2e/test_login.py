@@ -12,6 +12,12 @@ requires_credentials = pytest.mark.skipif(
     reason="LOGIN_EMAIL / LOGIN_PASSWORD missing in .env",
 )
 
+# The "password is case sensitive" case only makes sense if upper-casing changes the password
+password_has_letters = pytest.mark.skipif(
+    VALID_PASSWORD.upper() == VALID_PASSWORD,
+    reason="Password has no lower-case letters, so upper-casing it changes nothing",
+)
+
 
 @pytest.fixture
 def login_page(page):
@@ -21,13 +27,14 @@ def login_page(page):
     return login
 
 
-# ======================================================================
-# Positive
-# ======================================================================
 @allure.epic("Authentication")
 @allure.feature("Login")
-class TestLoginPositive:
+@pytest.mark.regression  # every test in this class belongs to regression
+class TestLogin:
 
+    # ==================================================================
+    # Page appearance
+    # ==================================================================
     @pytest.mark.smoke
     @pytest.mark.positive
     @allure.severity(allure.severity_level.NORMAL)
@@ -35,15 +42,6 @@ class TestLoginPositive:
     def test_login_page_appears(self, login_page):
         login_page.login_page_text_assertion()
 
-    @pytest.mark.smoke
-    @pytest.mark.positive
-    @requires_credentials
-    @allure.severity(allure.severity_level.CRITICAL)
-    @allure.title("Login with valid credentials")
-    def test_login_with_valid_credentials(self, login_page):
-        login_page.login_with_valid_user()
-
-    @pytest.mark.regression
     @pytest.mark.positive
     @allure.severity(allure.severity_level.NORMAL)
     @allure.title("Login page opens directly by URL")
@@ -52,7 +50,17 @@ class TestLoginPositive:
         login.open_login_page_directly()
         login.login_page_text_assertion()
 
-    @pytest.mark.regression
+    # ==================================================================
+    # Valid login and logout
+    # ==================================================================
+    @pytest.mark.smoke
+    @pytest.mark.positive
+    @requires_credentials
+    @allure.severity(allure.severity_level.CRITICAL)
+    @allure.title("Login with valid credentials")
+    def test_login_with_valid_credentials(self, login_page):
+        login_page.login_with_valid_user()
+
     @pytest.mark.positive
     @requires_credentials
     @allure.severity(allure.severity_level.NORMAL)
@@ -72,23 +80,20 @@ class TestLoginPositive:
         login_page.logout()
         login_page.assert_logged_out()
 
-
-# ======================================================================
-# Negative
-# ======================================================================
-@allure.epic("Authentication")
-@allure.feature("Login")
-class TestLoginNegative:
-
-    @pytest.mark.regression
+    # ==================================================================
+    # Wrong credentials
+    # ==================================================================
     @pytest.mark.negative
     @requires_credentials
     @pytest.mark.parametrize(
         "email, password",
         [
-            pytest.param(VALID_EMAIL, "wrong_password_1", id="wrong-password"),
-            pytest.param("nobody_xyz_12345@example.com", "Test@1234", id="unregistered-email"),
-            pytest.param(VALID_EMAIL, VALID_PASSWORD.upper(), id="password-is-case-sensitive"),
+            pytest.param(VALID_EMAIL, "wrong_password_1",
+                         id="wrong-password", marks=pytest.mark.smoke),
+            pytest.param("nobody_xyz_12345@example.com", "Test@1234",
+                         id="unregistered-email"),
+            pytest.param(VALID_EMAIL, VALID_PASSWORD.upper(),
+                         id="password-is-case-sensitive", marks=password_has_letters),
         ],
     )
     @allure.severity(allure.severity_level.CRITICAL)
@@ -98,7 +103,9 @@ class TestLoginNegative:
         login_page.assert_login_error()
         login_page.assert_still_on_login_page()
 
-    @pytest.mark.regression
+    # ==================================================================
+    # Empty and badly formatted fields
+    # ==================================================================
     @pytest.mark.negative
     @allure.severity(allure.severity_level.NORMAL)
     @allure.title("Login is blocked when the email is empty")
@@ -107,7 +114,6 @@ class TestLoginNegative:
         login_page.assert_email_required()
         login_page.assert_still_on_login_page()
 
-    @pytest.mark.regression
     @pytest.mark.negative
     @requires_credentials
     @allure.severity(allure.severity_level.NORMAL)
@@ -117,7 +123,6 @@ class TestLoginNegative:
         login_page.assert_password_required()
         login_page.assert_still_on_login_page()
 
-    @pytest.mark.regression
     @pytest.mark.negative
     @pytest.mark.parametrize(
         "bad_email",

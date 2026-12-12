@@ -17,3 +17,11 @@ class CommonLocators:
     TOP_NAV_API_TESTING_BUTTON = "//header[@id='header']//a[normalize-space(.)='API Testing']"
     TOP_NAV_VIDEO_TUTORIALS_BUTTON = "//header[@id='header']//a[normalize-space(.)='Video Tutorials']"
     TOP_NAV_CONTACT_US_BUTTON = "//header[@id='header']//a[normalize-space(.)='Contact us']"
+
+
+    # ---------- Footer subscription ----------
+    FOOTER_SUBSCRIPTION_TITLE = "//h2[normalize-space(.)='Subscription']"
+    SUBSCRIBE_EMAIL_INPUT = "#susbscribe_email"     # the id really is spelled "susbscribe"
+    SUBSCRIBE_BUTTON = "#subscribe"
+    SUBSCRIBE_SUCCESS = "#success-subscribe"
+    SCROLL_UP_BUTTON = "#scrollUp"
