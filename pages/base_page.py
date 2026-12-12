@@ -1,7 +1,7 @@
 import time
 from typing import Any, Callable, Optional
 import re
-
+import allure
 from playwright.sync_api import Page, expect
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
@@ -199,3 +199,16 @@ class BasePage:
         expect(self._locator(selector)).to_have_attribute(
             "placeholder", expected, timeout=self.default_timeout
         )
+
+    def attach_screenshot(self, name: str) -> None:
+        """Take a screenshot and attach it to the Allure report. Never raises."""
+        try:
+            path = take_screenshot(self.page, name)
+            if path:
+                allure.attach.file(
+                    str(path),
+                    name=name,
+                    attachment_type=allure.attachment_type.PNG,
+                )
+        except Exception:
+            self.logger.exception("Could not attach screenshot '%s'", name)
