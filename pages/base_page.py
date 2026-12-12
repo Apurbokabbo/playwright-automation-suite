@@ -16,6 +16,10 @@ class BasePage:
         self.default_timeout = default_timeout  # milliseconds, per attempt
         self.page.set_default_timeout(default_timeout)
 
+    def _validity(self, selector: str, flag: str) -> bool:
+        """Read a browser validation flag (valueMissing, typeMismatch) of an input."""
+        return bool(self._locator(selector).evaluate(f"el => el.validity.{flag}"))
+
     # ---------- Retry ----------
     def perform_with_retry(
         self,

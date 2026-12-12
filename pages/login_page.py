@@ -15,12 +15,6 @@ class LoginPage(BasePage):
         self.login_email = ConfigReader.get_env_value("LOGIN_EMAIL", "")
         self.login_password = ConfigReader.get_env_value("LOGIN_PASSWORD", "")
 
-    # ==================================================================
-    # Helpers
-    # ==================================================================
-    def _validity(self, selector: str, flag: str) -> bool:
-        """Read a browser validation flag (valueMissing, typeMismatch) of an input."""
-        return bool(self.page.locator(selector).evaluate(f"el => el.validity.{flag}"))
 
     # ==================================================================
     # Navigation
@@ -145,23 +139,3 @@ class LoginPage(BasePage):
         self.assert_element_visible(L.TOP_NAV_LOGIN_BUTTON)
         self.assert_element_not_visible(L.TOP_NAV_LOG_OUT_BUTTON)
 
-    # ==================================================================
-    # Signup form (it sits on the login page)
-    # ==================================================================
-    @allure.step("Start signup")
-    def start_signup(self, name: str, email: str) -> None:
-        """Fill and submit the 'New User Signup!' form. It does NOT check the result."""
-        self.logger.info("Starting signup with name '%s' and email '%s'", name, email)
-        self.enter_text(S.NAME_INPUT, name)
-        self.enter_text(S.EMAIL_INPUT, email)
-        self.click(S.SIGNUP_BUTTON)
-
-    @allure.step("Verify signup moved to account information")
-    def assert_signup_account_info_opened(self) -> None:
-        #self.assert_url(Urls.SIGNUP_URL)
-        self.assert_element_visible(S.ACCOUNT_INFO_TITLE)
-
-    @allure.step("Verify signup error for an existing email")
-    def assert_signup_email_exists_error(self) -> None:
-        self.assert_element_visible(S.SIGNUP_ERROR_MESSAGE)
-        self.assert_text(S.SIGNUP_ERROR_MESSAGE, S.SIGNUP_ERROR_TEXT)
