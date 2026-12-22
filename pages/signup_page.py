@@ -169,8 +169,37 @@ class SignupPage(BasePage):
         self.continue_after_account_created()
         self.assert_logged_in_as(data.name)
 
+    # ==================================================================
+    # Full flows (for tests and fixtures that need a user)
+    # ==================================================================
+    @allure.step("Register a new user")
+    def register_user(self, data: SignupData) -> None:
+        ...  # existing code, unchanged
+
     @allure.step("Delete the logged-in user")
     def delete_registered_user(self) -> None:
         self.delete_account()
         self.assert_account_deleted()
         self.continue_after_account_deleted()
+
+    # ==================================================================
+    # Test cleanup
+    # ==================================================================
+    def delete_account_if_logged_in(self) -> None:
+        """Test cleanup. Deletes the account when a user is logged in. Never raises."""
+        try:
+            if self._locator(A.TOP_NAV_DELETE_ACCOUNT_BUTTON).is_visible():
+                self.delete_registered_user()
+        except Exception:
+            self.logger.exception("Cleanup could not delete the test account")
+
+
+    @allure.step("Verify signup form content")
+    def signup_form_text_assertion(self) -> None:
+        self.assert_url(Urls.LOGIN_URL)
+        self.assert_element_visible(S.SIGNUP_TITTLE)
+        self.assert_text(S.SIGNUP_TITTLE, S.SIGNUP_TITTLE_TEXT)
+        self.assert_placeholder(S.NAME_INPUT, S.NAME_PLACEHOLDER)
+        self.assert_placeholder(S.EMAIL_INPUT, S.EMAIL_PLACEHOLDER)
+        self.assert_element_visible(S.SIGNUP_BUTTON)
+

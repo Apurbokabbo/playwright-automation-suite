@@ -8,6 +8,7 @@ class SignUpPageLocators(CommonLocators):
     NAME_PLACEHOLDER = "Name"
     SIGNUP_TITTLE_TEXT = "New User Signup!"
     SIGNUP_ERROR_TEXT = "Email Address already exist!"
+    EMAIL_PLACEHOLDER = "Email Address"
 
     # ---------- Selectors ----------
     SIGNUP_TITTLE = "//section[@id='form']//h2[normalize-space(.)='New User Signup!']"

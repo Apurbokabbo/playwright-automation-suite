@@ -11,8 +11,6 @@ class BaseConfig:
     SCREENSHOT_DIR = BASE_DIR / "reports" / "screenshots"
     RECORD_VIDEOS_DIR = BASE_DIR / "reports" / "videos"
     LOGS_DIR = BASE_DIR / "logs"
-
-    # Folder name matches your project (spelled "environment")
     ENVIRONMENT_DIR = BASE_DIR / "config" / "environment"
 
     # Settings from .env
